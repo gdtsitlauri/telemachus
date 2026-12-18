@@ -37,6 +37,24 @@ event E = {S_m < beta(m) for every m} has probability at least 1 - delta. On E:
   episodes is M = T_{t*-1} + N - t* and the total is A_{t*} + S_M < A_{t*-1} + 1 + beta(M) <= alpha N, by the
   shield condition at t*.
 
+## Corollary D1 (delayed feedback)
+
+Let the outcome of an episode become known only after a delay (any delays: unbounded, random or even
+outcome-dependent). Write G_{t-1} for the known agent-mode failures before t and U_{t-1} for the agent-mode episodes
+before t whose outcome is not yet known. Use the shield
+
+    G_{t-1} + U_{t-1} + 1 + beta(T_{t-1} + N - t) <= alpha N.
+
+With F(p0) stated with respect to the full past (including outcomes not yet revealed), if beta(N) <= alpha N, the
+guarantee of Theorem D holds for every controller that uses only revealed information.
+
+**Proof.** The mode is still a function of the past, so W_m and the event E are unchanged. At the last agent-mode
+episode t*, every earlier agent-mode episode is either known or pending, so A_{t*} <= G_{t*-1} + U_{t*-1} + 1; the
+rest is the proof of Theorem D.
+
+Delay costs fallback use, not the guarantee. Leaving out U (a "naive" shield) loses the guarantee: in the language
+study it held only 66/200 deployments at a delay of 500 questions (`tables/RESULTS.md`, section 12).
+
 ## Remarks
 
 1. **No condition on the controller.** The guarantee holds for any controller, so Corollary C (learning during
@@ -62,4 +80,4 @@ event E = {S_m < beta(m) for every m} has probability at least 1 - delta. On E:
    shift, and the fallback itself fails with probability up to p0.
 
 Script: `analysis/shield_feasibility.py` (feasibility versus Theorem B and Proposition 2) and
-`code/telemachus/analysis/shield_language_shift.py` (experiment).
+`code/telemachus/analysis/shield_language_shift.py` (experiments: `eval`, `posthoc`, `confirm`, `delay`).

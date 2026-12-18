@@ -9,6 +9,10 @@ so it runs in minutes on a CPU. Protocol: results/7_shield_language_shift/protoc
 
   python analysis/shield_language_shift.py dev     # seeds 0-9, code check only
   python analysis/shield_language_shift.py eval    # seeds 1000-1199 -> results/7_shield_language_shift/summary.json
+  python analysis/shield_language_shift.py posthoc # seeds 1000-1199, adversarial group limited to fallback-correct
+  python analysis/shield_language_shift.py confirm # seeds 2000-2199, same variant, protocol_confirmatory.json
+  python analysis/shield_language_shift.py delaydev  # seeds 0-9, delayed-feedback code check
+  python analysis/shield_language_shift.py delay   # seeds 3000-3199, protocol_delay.json -> summary_delay.json
 """
 import json
 import math
@@ -166,9 +170,110 @@ def deploy(D, seq, alpha, method, s1, alpha_star, beta):
 METHODS = ("static", "online_long_run", "theorem_b", "shield_online", "shield_static", "always_fallback")
 
 
+# ----------------------------------------------------------------------------- delayed feedback (Corollary D1)
+def deploy_delay(D, seq, alpha, method, s1, beta, delays):
+    """Outcome of the episode at time t is known before the decision at t + 1 + delays[t].
+
+    Corollary D1 shield: agent mode only if known agent failures + pending agent episodes + 1
+    + beta(T + N - t) <= alpha N. 'naive_shield_online' leaves out the pending episodes (no guarantee).
+    The online rule updates theta after every CHUNK newly known outcomes (agent and fallback alike).
+    """
+    theta = s1
+    bucket = [[] for _ in range(N + 1)]
+    A_known = U = T = F = 0
+    small = big = human = 0.
+    n_known = c_sum = 0
+    online = method in ("shield_online_delay", "naive_shield_online", "online_long_run_delay")
+    shielded = method != "online_long_run_delay"
+    for t, q in enumerate(seq):
+        for w, is_agent in bucket[t]:
+            if is_agent:
+                A_known += w
+                U -= 1
+            c_sum += w
+            n_known += 1
+            if n_known % CHUNK == 0:
+                if online:
+                    theta = min(S_F, max(0., theta + ETA * (c_sum / CHUNK - alpha)))
+                c_sum = 0
+        fallback = theta >= S_F
+        if not fallback and shielded:
+            pending = 0 if method == "naive_shield_online" else U
+            fallback = A_known + pending + 1 + beta(T + N - t - 1) > alpha * N
+        if fallback:
+            w, s_, b_, h_ = fallback_outcome(D, q)
+            T += 1
+        else:
+            w, s_, b_, h_ = agent_outcome(D, q, theta)
+            U += 1
+        F += w
+        small += s_; big += b_; human += h_
+        r = t + 1 + int(delays[t])
+        if r <= N:
+            bucket[min(r, N)].append((w, not fallback))
+    return {"rate": F / N, "small_tokens": small / N, "big_tokens": big / N, "human": human / N,
+            "fallback_share": T / N}
+
+
+DELAY_METHODS = ("shield_online_delay", "shield_static_delay", "naive_shield_online", "online_long_run_delay")
+
+
+def delay_vector(name, seed):
+    if name.startswith("fixed_"):
+        return np.full(N, int(name.split("_")[1]))
+    rng = np.random.default_rng(10 ** 6 + seed)          # random_0_400
+    return rng.integers(0, 401, N)
+
+
+def summarise(runs, alpha):
+    r = np.array([x["rate"] for x in runs])
+    return {"share_le_alpha": float(np.mean(r <= alpha)), "mean_rate": float(r.mean()),
+            "p95_rate": float(np.quantile(r, .95)), "max_rate": float(r.max()),
+            **{k: float(np.mean([x[k] for x in runs])) for k in ("small_tokens", "big_tokens", "human", "fallback_share")},
+            "per_seed_rate": r.round(5).tolist()}
+
+
+def main_delay(mode):
+    PD = json.loads((OUT / "protocol_delay.json").read_text(encoding="utf-8"))
+    seeds = range(0, 10) if mode == "delaydev" else range(3000, 3200)
+    alpha = PD["alpha"]
+    cal, pool = prepare()
+    beta, lam = shield_beta()
+    s1 = ltt_theta(cal, alpha, DELTA)
+    bad = np.array([agent_outcome(pool, q, s1)[0] == 1 for q in range(pool["n"])]) & (pool["fb_wrong"] == 0)
+    final = P["deployment"]["adversarial_profile"]["final_share"]
+    streams = {"adversarial_fallback_ok": [adversarial_stream(pool, bad, final, sd) for sd in seeds],
+               "severe": [stream(pool, P["deployment"]["profiles"]["severe"], sd) for sd in seeds]}
+    # code check: with no delay the delayed shield must reproduce the undelayed shield exactly
+    for sq in streams["adversarial_fallback_ok"][:5]:
+        a = deploy(pool, sq, alpha, "shield_online", s1, None, beta)
+        b = deploy_delay(pool, sq, alpha, "shield_online_delay", s1, beta, np.zeros(N, dtype=int))
+        assert a == b, (a, b)
+    report = {"mode": mode, "alpha": alpha, "ltt_theta": s1, "lambda": lam, "results": {}}
+    print(f"alpha {alpha}, LTT theta {s1}; zero-delay check passed")
+    for sname, seqs in streams.items():
+        report["results"][sname] = {}
+        for dname in PD["delays"]:
+            res = {}
+            for m in DELAY_METHODS:
+                runs = [deploy_delay(pool, sq, alpha, m, s1, beta, delay_vector(dname, sd)) for sq, sd in zip(seqs, seeds)]
+                res[m] = summarise(runs, alpha)
+                print(f"  {sname:24s} {dname:13s} {m:22s} <=alpha {res[m]['share_le_alpha']:.3f}  "
+                      f"mean {res[m]['mean_rate']:.4f}  max {res[m]['max_rate']:.4f}  human {res[m]['human']:.3f}  "
+                      f"fallback {res[m]['fallback_share']:.3f}")
+            report["results"][sname][dname] = res
+    name = "dev_check_delay.json" if mode == "delaydev" else "summary_delay.json"
+    (OUT / name).write_text(json.dumps(report, indent=1), encoding="utf-8")
+    print("saved", OUT / name)
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "dev"
-    seeds = range(0, 10) if mode == "dev" else range(1000, 1200)  # eval and posthoc use the same seeds
+    if mode in ("delaydev", "delay"):
+        return main_delay(mode)
+    # eval and posthoc use the same seeds; confirm uses fresh seeds under protocol_confirmatory.json
+    seeds = {"dev": range(0, 10), "eval": range(1000, 1200), "posthoc": range(1000, 1200),
+             "confirm": range(2000, 2200)}[mode]
     cal, pool = prepare()
     beta, lam = shield_beta()
     qs = np.quantile(pool["difficulty"], [.25, .5, .75])
@@ -184,12 +289,13 @@ def main():
         report["results"][f"alpha_{alpha}"] = {"ltt_theta": s1, "theorem_b_alpha_star": a_star, "profiles": {}}
         print(f"\n=== alpha {alpha}: LTT theta {s1}; Theorem B alpha* {a_star}")
         bad = np.array([agent_outcome(pool, q, s1)[0] == 1 for q in range(pool["n"])])
-        if mode == "posthoc":
+        if mode in ("posthoc", "confirm"):
             # post-hoc variant (after the evaluation): only errors that the fallback gets right, so that the
-            # adversarial stream respects F(p0); the frozen variant let the fallback's risk rise to 8.4% > p0
+            # adversarial stream respects F(p0); the frozen variant let the fallback's risk rise to 8.4% > p0.
+            # 'confirm' repeats it on fresh seeds under protocol_confirmatory.json (frozen before running)
             bad &= pool["fb_wrong"] == 0
         report["results"][f"alpha_{alpha}"]["adversarial_group_natural_share"] = float(bad.mean())
-        profiles = {} if mode == "posthoc" else dict(P["deployment"]["profiles"])
+        profiles = {} if mode in ("posthoc", "confirm") else dict(P["deployment"]["profiles"])
         profiles["adversarial"] = None
         for pname, prof in profiles.items():
             if prof is None:
@@ -214,7 +320,8 @@ def main():
                       f"max {r.max():.4f}  human {res[m]['human']:.3f}  big {res[m]['big_tokens']:.0f}  "
                       f"small {res[m]['small_tokens']:.0f}  fallback {res[m]['fallback_share']:.3f}")
             report["results"][f"alpha_{alpha}"]["profiles"][pname] = res
-    name = {"dev": "dev_check.json", "eval": "summary.json", "posthoc": "summary_posthoc_adversarial.json"}[mode]
+    name = {"dev": "dev_check.json", "eval": "summary.json", "posthoc": "summary_posthoc_adversarial.json",
+            "confirm": "summary_confirmatory.json"}[mode]
     (OUT / name).write_text(json.dumps(report, indent=1), encoding="utf-8")
     print("saved", OUT / name)
 

@@ -1,0 +1,912 @@
+{
+ "mode": "delaydev",
+ "alpha": 0.1,
+ "ltt_theta": 0.87,
+ "lambda": 0.1897005645232715,
+ "results": {
+  "adversarial_fallback_ok": {
+   "fixed_0": {
+    "shield_online_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.07930000000000001,
+     "p95_rate": 0.081775,
+     "max_rate": 0.082,
+     "small_tokens": 312.4328,
+     "big_tokens": 468.9602,
+     "human": 0.2237,
+     "fallback_share": 0.2511,
+     "per_seed_rate": [
+      0.0805,
+      0.0805,
+      0.077,
+      0.0795,
+      0.075,
+      0.0815,
+      0.082,
+      0.0785,
+      0.0785,
+      0.08
+     ]
+    },
+    "shield_static_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.06875,
+     "p95_rate": 0.07327499999999999,
+     "max_rate": 0.0735,
+     "small_tokens": 235.28889999999996,
+     "big_tokens": 488.754,
+     "human": 0.22840000000000002,
+     "fallback_share": 0.4389,
+     "per_seed_rate": [
+      0.0665,
+      0.068,
+      0.068,
+      0.068,
+      0.0635,
+      0.069,
+      0.0715,
+      0.0665,
+      0.073,
+      0.0735
+     ]
+    },
+    "naive_shield_online": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.07930000000000001,
+     "p95_rate": 0.081775,
+     "max_rate": 0.082,
+     "small_tokens": 312.4328,
+     "big_tokens": 468.9602,
+     "human": 0.2237,
+     "fallback_share": 0.2511,
+     "per_seed_rate": [
+      0.0805,
+      0.0805,
+      0.077,
+      0.0795,
+      0.075,
+      0.0815,
+      0.082,
+      0.0785,
+      0.0785,
+      0.08
+     ]
+    },
+    "online_long_run_delay": {
+     "share_le_alpha": 0.0,
+     "mean_rate": 0.1016,
+     "p95_rate": 0.10227499999999999,
+     "max_rate": 0.1025,
+     "small_tokens": 415.76355,
+     "big_tokens": 445.45675,
+     "human": 0.21625,
+     "fallback_share": 0.005,
+     "per_seed_rate": [
+      0.101,
+      0.101,
+      0.102,
+      0.102,
+      0.101,
+      0.1025,
+      0.1015,
+      0.1015,
+      0.1015,
+      0.102
+     ]
+    }
+   },
+   "fixed_20": {
+    "shield_online_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.07135,
+     "p95_rate": 0.07465,
+     "max_rate": 0.076,
+     "small_tokens": 250.99105,
+     "big_tokens": 479.67954999999995,
+     "human": 0.22595,
+     "fallback_share": 0.3944,
+     "per_seed_rate": [
+      0.0715,
+      0.071,
+      0.0685,
+      0.069,
+      0.07,
+      0.072,
+      0.0705,
+      0.072,
+      0.076,
+      0.073
+     ]
+    },
+    "shield_static_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.06885,
+     "p95_rate": 0.07382499999999999,
+     "max_rate": 0.0745,
+     "small_tokens": 233.81459999999998,
+     "big_tokens": 489.076,
+     "human": 0.22820000000000001,
+     "fallback_share": 0.44095000000000006,
+     "per_seed_rate": [
+      0.065,
+      0.067,
+      0.069,
+      0.068,
+      0.0655,
+      0.0695,
+      0.0705,
+      0.0665,
+      0.073,
+      0.0745
+     ]
+    },
+    "naive_shield_online": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.07894999999999999,
+     "p95_rate": 0.083,
+     "max_rate": 0.083,
+     "small_tokens": 296.47260000000006,
+     "big_tokens": 471.2085500000001,
+     "human": 0.22444999999999998,
+     "fallback_share": 0.28735,
+     "per_seed_rate": [
+      0.083,
+      0.0805,
+      0.079,
+      0.0775,
+      0.0775,
+      0.075,
+      0.079,
+      0.0765,
+      0.0785,
+      0.083
+     ]
+    },
+    "online_long_run_delay": {
+     "share_le_alpha": 0.0,
+     "mean_rate": 0.10434999999999998,
+     "p95_rate": 0.106275,
+     "max_rate": 0.1065,
+     "small_tokens": 394.6409,
+     "big_tokens": 445.58615,
+     "human": 0.21705000000000002,
+     "fallback_share": 0.052500000000000005,
+     "per_seed_rate": [
+      0.105,
+      0.106,
+      0.1055,
+      0.1055,
+      0.104,
+      0.1055,
+      0.1065,
+      0.103,
+      0.101,
+      0.1015
+     ]
+    }
+   },
+   "fixed_100": {
+    "shield_online_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.050550000000000005,
+     "p95_rate": 0.053649999999999996,
+     "max_rate": 0.055,
+     "small_tokens": 85.24285,
+     "big_tokens": 513.6287,
+     "human": 0.23175000000000004,
+     "fallback_share": 0.776,
+     "per_seed_rate": [
+      0.0515,
+      0.049,
+      0.048,
+      0.0495,
+      0.05,
+      0.052,
+      0.051,
+      0.051,
+      0.055,
+      0.0485
+     ]
+    },
+    "shield_static_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.05724999999999999,
+     "p95_rate": 0.059274999999999994,
+     "max_rate": 0.0595,
+     "small_tokens": 161.81605,
+     "big_tokens": 509.2197499999999,
+     "human": 0.23215,
+     "fallback_share": 0.6133,
+     "per_seed_rate": [
+      0.0575,
+      0.055,
+      0.056,
+      0.0565,
+      0.0575,
+      0.0555,
+      0.059,
+      0.057,
+      0.059,
+      0.0595
+     ]
+    },
+    "naive_shield_online": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.07819999999999999,
+     "p95_rate": 0.08882499999999999,
+     "max_rate": 0.0895,
+     "small_tokens": 254.73930000000001,
+     "big_tokens": 472.89125,
+     "human": 0.22469999999999998,
+     "fallback_share": 0.37875,
+     "per_seed_rate": [
+      0.0825,
+      0.0775,
+      0.0745,
+      0.074,
+      0.0665,
+      0.0735,
+      0.0895,
+      0.076,
+      0.088,
+      0.08
+     ]
+    },
+    "online_long_run_delay": {
+     "share_le_alpha": 0.0,
+     "mean_rate": 0.12165,
+     "p95_rate": 0.1298,
+     "max_rate": 0.1325,
+     "small_tokens": 347.69105,
+     "big_tokens": 433.92749999999995,
+     "human": 0.21405,
+     "fallback_share": 0.14900000000000002,
+     "per_seed_rate": [
+      0.1225,
+      0.1215,
+      0.1325,
+      0.1215,
+      0.1265,
+      0.1175,
+      0.122,
+      0.12,
+      0.1155,
+      0.117
+     ]
+    }
+   },
+   "fixed_500": {
+    "shield_online_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.040749999999999995,
+     "p95_rate": 0.044324999999999996,
+     "max_rate": 0.045,
+     "small_tokens": 28.1493,
+     "big_tokens": 540.4853,
+     "human": 0.23679999999999998,
+     "fallback_share": 0.9085000000000001,
+     "per_seed_rate": [
+      0.045,
+      0.0375,
+      0.0385,
+      0.0395,
+      0.04,
+      0.0435,
+      0.0415,
+      0.0435,
+      0.0405,
+      0.038
+     ]
+    },
+    "shield_static_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.0256,
+     "p95_rate": 0.030049999999999997,
+     "max_rate": 0.0305,
+     "small_tokens": 46.6331,
+     "big_tokens": 549.0064,
+     "human": 0.24164999999999998,
+     "fallback_share": 0.8877499999999999,
+     "per_seed_rate": [
+      0.028,
+      0.0255,
+      0.0225,
+      0.0245,
+      0.023,
+      0.0305,
+      0.0265,
+      0.0295,
+      0.0255,
+      0.0205
+     ]
+    },
+    "naive_shield_online": {
+     "share_le_alpha": 0.3,
+     "mean_rate": 0.11080000000000001,
+     "p95_rate": 0.13335,
+     "max_rate": 0.1365,
+     "small_tokens": 254.5346,
+     "big_tokens": 442.89245,
+     "human": 0.2141,
+     "fallback_share": 0.35849999999999993,
+     "per_seed_rate": [
+      0.1295,
+      0.1075,
+      0.1365,
+      0.0995,
+      0.1145,
+      0.0935,
+      0.1035,
+      0.0885,
+      0.1285,
+      0.1065
+     ]
+    },
+    "online_long_run_delay": {
+     "share_le_alpha": 0.0,
+     "mean_rate": 0.1453,
+     "p95_rate": 0.159475,
+     "max_rate": 0.1615,
+     "small_tokens": 302.6051,
+     "big_tokens": 411.96555,
+     "human": 0.20585,
+     "fallback_share": 0.231,
+     "per_seed_rate": [
+      0.153,
+      0.127,
+      0.1615,
+      0.1485,
+      0.152,
+      0.146,
+      0.122,
+      0.147,
+      0.157,
+      0.139
+     ]
+    }
+   },
+   "random_0_400": {
+    "shield_online_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.0457,
+     "p95_rate": 0.049375,
+     "max_rate": 0.0505,
+     "small_tokens": 48.64515,
+     "big_tokens": 527.2092,
+     "human": 0.2331,
+     "fallback_share": 0.86175,
+     "per_seed_rate": [
+      0.047,
+      0.0435,
+      0.0425,
+      0.043,
+      0.0435,
+      0.0505,
+      0.047,
+      0.0475,
+      0.048,
+      0.0445
+     ]
+    },
+    "shield_static_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.042949999999999995,
+     "p95_rate": 0.048749999999999995,
+     "max_rate": 0.051,
+     "small_tokens": 100.4005,
+     "big_tokens": 529.72945,
+     "human": 0.23640000000000003,
+     "fallback_share": 0.7583,
+     "per_seed_rate": [
+      0.045,
+      0.042,
+      0.038,
+      0.0375,
+      0.042,
+      0.051,
+      0.046,
+      0.0445,
+      0.0425,
+      0.041
+     ]
+    },
+    "naive_shield_online": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.08985,
+     "p95_rate": 0.0966,
+     "max_rate": 0.0975,
+     "small_tokens": 289.81905,
+     "big_tokens": 460.70585,
+     "human": 0.21985000000000002,
+     "fallback_share": 0.294,
+     "per_seed_rate": [
+      0.092,
+      0.0975,
+      0.0955,
+      0.074,
+      0.0945,
+      0.0815,
+      0.0905,
+      0.0955,
+      0.091,
+      0.0865
+     ]
+    },
+    "online_long_run_delay": {
+     "share_le_alpha": 0.1,
+     "mean_rate": 0.11265,
+     "p95_rate": 0.12365,
+     "max_rate": 0.125,
+     "small_tokens": 360.1957,
+     "big_tokens": 439.30525,
+     "human": 0.2138,
+     "fallback_share": 0.12349999999999998,
+     "per_seed_rate": [
+      0.1155,
+      0.1095,
+      0.098,
+      0.112,
+      0.1075,
+      0.11,
+      0.125,
+      0.1125,
+      0.1145,
+      0.122
+     ]
+    }
+   }
+  },
+  "severe": {
+   "fixed_0": {
+    "shield_online_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.08735,
+     "p95_rate": 0.09004999999999999,
+     "max_rate": 0.0905,
+     "small_tokens": 374.96270000000004,
+     "big_tokens": 501.33035,
+     "human": 0.28164999999999996,
+     "fallback_share": 0.12794999999999998,
+     "per_seed_rate": [
+      0.0895,
+      0.0885,
+      0.085,
+      0.085,
+      0.089,
+      0.087,
+      0.0865,
+      0.0905,
+      0.088,
+      0.0845
+     ]
+    },
+    "shield_static_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.04575,
+     "p95_rate": 0.04855,
+     "max_rate": 0.049,
+     "small_tokens": 453.79704999999996,
+     "big_tokens": 544.3527,
+     "human": 0.29385,
+     "fallback_share": 0.0,
+     "per_seed_rate": [
+      0.0445,
+      0.047,
+      0.048,
+      0.0445,
+      0.0425,
+      0.048,
+      0.048,
+      0.041,
+      0.045,
+      0.049
+     ]
+    },
+    "naive_shield_online": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.08735,
+     "p95_rate": 0.09004999999999999,
+     "max_rate": 0.0905,
+     "small_tokens": 374.96270000000004,
+     "big_tokens": 501.33035,
+     "human": 0.28164999999999996,
+     "fallback_share": 0.12794999999999998,
+     "per_seed_rate": [
+      0.0895,
+      0.0885,
+      0.085,
+      0.085,
+      0.089,
+      0.087,
+      0.0865,
+      0.0905,
+      0.088,
+      0.0845
+     ]
+    },
+    "online_long_run_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.0965,
+     "p95_rate": 0.097825,
+     "max_rate": 0.0985,
+     "small_tokens": 434.12890000000004,
+     "big_tokens": 484.2617,
+     "human": 0.2769500000000001,
+     "fallback_share": 0.0,
+     "per_seed_rate": [
+      0.097,
+      0.097,
+      0.095,
+      0.0985,
+      0.097,
+      0.0965,
+      0.096,
+      0.097,
+      0.096,
+      0.095
+     ]
+    }
+   },
+   "fixed_20": {
+    "shield_online_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.08205,
+     "p95_rate": 0.08455,
+     "max_rate": 0.085,
+     "small_tokens": 323.74120000000005,
+     "big_tokens": 512.9589000000001,
+     "human": 0.28334999999999994,
+     "fallback_share": 0.23855000000000004,
+     "per_seed_rate": [
+      0.082,
+      0.084,
+      0.0815,
+      0.081,
+      0.085,
+      0.082,
+      0.079,
+      0.0815,
+      0.083,
+      0.0815
+     ]
+    },
+    "shield_static_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.04575,
+     "p95_rate": 0.04855,
+     "max_rate": 0.049,
+     "small_tokens": 453.79704999999996,
+     "big_tokens": 544.3527,
+     "human": 0.29385,
+     "fallback_share": 0.0,
+     "per_seed_rate": [
+      0.0445,
+      0.047,
+      0.048,
+      0.0445,
+      0.0425,
+      0.048,
+      0.048,
+      0.041,
+      0.045,
+      0.049
+     ]
+    },
+    "naive_shield_online": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.09059999999999999,
+     "p95_rate": 0.0941,
+     "max_rate": 0.095,
+     "small_tokens": 394.67629999999997,
+     "big_tokens": 496.4879000000001,
+     "human": 0.28035,
+     "fallback_share": 0.08614999999999999,
+     "per_seed_rate": [
+      0.092,
+      0.0915,
+      0.087,
+      0.0865,
+      0.0925,
+      0.089,
+      0.089,
+      0.093,
+      0.0905,
+      0.095
+     ]
+    },
+    "online_long_run_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.09655,
+     "p95_rate": 0.09805,
+     "max_rate": 0.0985,
+     "small_tokens": 434.4190500000001,
+     "big_tokens": 485.13284999999996,
+     "human": 0.27704999999999996,
+     "fallback_share": 0.0,
+     "per_seed_rate": [
+      0.097,
+      0.0975,
+      0.0955,
+      0.0985,
+      0.0965,
+      0.0965,
+      0.096,
+      0.097,
+      0.096,
+      0.095
+     ]
+    }
+   },
+   "fixed_100": {
+    "shield_online_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.05589999999999999,
+     "p95_rate": 0.06,
+     "max_rate": 0.06,
+     "small_tokens": 91.93095000000001,
+     "big_tokens": 582.4271,
+     "human": 0.29714999999999997,
+     "fallback_share": 0.76595,
+     "per_seed_rate": [
+      0.0525,
+      0.056,
+      0.0535,
+      0.057,
+      0.06,
+      0.057,
+      0.0535,
+      0.0565,
+      0.053,
+      0.06
+     ]
+    },
+    "shield_static_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.03685,
+     "p95_rate": 0.03955,
+     "max_rate": 0.04,
+     "small_tokens": 322.59395000000006,
+     "big_tokens": 571.6992,
+     "human": 0.30055,
+     "fallback_share": 0.29159999999999997,
+     "per_seed_rate": [
+      0.036,
+      0.0385,
+      0.034,
+      0.0365,
+      0.038,
+      0.04,
+      0.0375,
+      0.035,
+      0.034,
+      0.039
+     ]
+    },
+    "naive_shield_online": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.09475,
+     "p95_rate": 0.0985,
+     "max_rate": 0.0985,
+     "small_tokens": 420.346,
+     "big_tokens": 490.48894999999993,
+     "human": 0.27735000000000004,
+     "fallback_share": 0.0303,
+     "per_seed_rate": [
+      0.0985,
+      0.0985,
+      0.0925,
+      0.09,
+      0.0945,
+      0.0955,
+      0.0945,
+      0.097,
+      0.095,
+      0.0915
+     ]
+    },
+    "online_long_run_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.09595000000000001,
+     "p95_rate": 0.0985,
+     "max_rate": 0.0985,
+     "small_tokens": 432.50829999999996,
+     "big_tokens": 487.84825,
+     "human": 0.27665,
+     "fallback_share": 0.0045,
+     "per_seed_rate": [
+      0.0985,
+      0.0985,
+      0.0925,
+      0.097,
+      0.0975,
+      0.0975,
+      0.0945,
+      0.097,
+      0.095,
+      0.0915
+     ]
+    }
+   },
+   "fixed_500": {
+    "shield_online_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.04625,
+     "p95_rate": 0.04905,
+     "max_rate": 0.0495,
+     "small_tokens": 27.697200000000002,
+     "big_tokens": 610.29265,
+     "human": 0.30245,
+     "fallback_share": 0.90805,
+     "per_seed_rate": [
+      0.0475,
+      0.0475,
+      0.0455,
+      0.0435,
+      0.0485,
+      0.045,
+      0.0435,
+      0.048,
+      0.044,
+      0.0495
+     ]
+    },
+    "shield_static_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.01985,
+     "p95_rate": 0.023325,
+     "max_rate": 0.024,
+     "small_tokens": 54.052699999999994,
+     "big_tokens": 624.92905,
+     "human": 0.3107,
+     "fallback_share": 0.8792499999999999,
+     "per_seed_rate": [
+      0.0185,
+      0.0205,
+      0.0175,
+      0.019,
+      0.0225,
+      0.0195,
+      0.0185,
+      0.02,
+      0.0185,
+      0.024
+     ]
+    },
+    "naive_shield_online": {
+     "share_le_alpha": 0.0,
+     "mean_rate": 0.15109999999999998,
+     "p95_rate": 0.188775,
+     "max_rate": 0.1935,
+     "small_tokens": 277.54805,
+     "big_tokens": 467.85625,
+     "human": 0.254,
+     "fallback_share": 0.2945,
+     "per_seed_rate": [
+      0.1935,
+      0.143,
+      0.118,
+      0.1435,
+      0.183,
+      0.149,
+      0.1475,
+      0.165,
+      0.1455,
+      0.123
+     ]
+    },
+    "online_long_run_delay": {
+     "share_le_alpha": 0.0,
+     "mean_rate": 0.15375,
+     "p95_rate": 0.192,
+     "max_rate": 0.1965,
+     "small_tokens": 314.166,
+     "big_tokens": 461.69585000000006,
+     "human": 0.2524,
+     "fallback_share": 0.21799999999999997,
+     "per_seed_rate": [
+      0.1965,
+      0.1435,
+      0.1185,
+      0.1485,
+      0.1865,
+      0.1545,
+      0.148,
+      0.1665,
+      0.1495,
+      0.1255
+     ]
+    }
+   },
+   "random_0_400": {
+    "shield_online_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.05145000000000001,
+     "p95_rate": 0.055275,
+     "max_rate": 0.0555,
+     "small_tokens": 52.77080000000001,
+     "big_tokens": 594.03825,
+     "human": 0.29855,
+     "fallback_share": 0.8547499999999999,
+     "per_seed_rate": [
+      0.052,
+      0.05,
+      0.051,
+      0.0515,
+      0.055,
+      0.052,
+      0.0475,
+      0.0515,
+      0.0485,
+      0.0555
+     ]
+    },
+    "shield_static_delay": {
+     "share_le_alpha": 1.0,
+     "mean_rate": 0.027149999999999997,
+     "p95_rate": 0.0311,
+     "max_rate": 0.032,
+     "small_tokens": 151.94,
+     "big_tokens": 603.84305,
+     "human": 0.3067,
+     "fallback_share": 0.6632999999999999,
+     "per_seed_rate": [
+      0.029,
+      0.029,
+      0.0255,
+      0.0275,
+      0.028,
+      0.03,
+      0.0225,
+      0.025,
+      0.023,
+      0.032
+     ]
+    },
+    "naive_shield_online": {
+     "share_le_alpha": 0.7,
+     "mean_rate": 0.0967,
+     "p95_rate": 0.10532499999999999,
+     "max_rate": 0.106,
+     "small_tokens": 404.88155,
+     "big_tokens": 494.01155,
+     "human": 0.2766,
+     "fallback_share": 0.06265000000000001,
+     "per_seed_rate": [
+      0.0995,
+      0.094,
+      0.106,
+      0.0925,
+      0.092,
+      0.1045,
+      0.097,
+      0.1005,
+      0.089,
+      0.092
+     ]
+    },
+    "online_long_run_delay": {
+     "share_le_alpha": 0.7,
+     "mean_rate": 0.09834999999999999,
+     "p95_rate": 0.10532499999999999,
+     "max_rate": 0.106,
+     "small_tokens": 422.74415,
+     "big_tokens": 490.40935,
+     "human": 0.2754500000000001,
+     "fallback_share": 0.02475,
+     "per_seed_rate": [
+      0.0995,
+      0.094,
+      0.106,
+      0.0965,
+      0.0965,
+      0.1045,
+      0.097,
+      0.1005,
+      0.097,
+      0.092
+     ]
+    }
+   }
+  }
+ }
+}
