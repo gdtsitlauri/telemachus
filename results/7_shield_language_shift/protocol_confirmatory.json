@@ -1,0 +1,17 @@
+{
+  "study": "Confirmatory replication of the post-hoc adversarial variant of the Theorem D shield study",
+  "frozen": "2026-12-18, before any confirmatory seed was run",
+  "why": "The variant whose adversarial group contains only questions the fallback answers correctly (so that F(p0) holds) was defined after the frozen evaluation (summary_posthoc_adversarial.json, seeds 1000-1199). This run fixes that design in advance and repeats it on fresh seeds. It is a replication with new randomness on the same 719-question pool, not an independent data set.",
+  "inherits": "protocol.json (agent, fallback, p0 = 0.061, N = 2000, chunk 10, eta = 0.25, delta = 0.10, LTT grid, methods)",
+  "stream": "adversarial: group G = pool questions that the static LTT cascade (theta certified for this alpha) answers wrongly AND the fallback answers correctly; share of G drifts linearly from its natural share at t = 0 to 0.30 at t = N",
+  "alphas": [0.10, 0.15],
+  "seeds": "2000-2199 (200 deployments per alpha), never run before",
+  "predictions_stated_in_advance": {
+    "shield_online": "realised failure <= alpha in at least 180/200 deployments (Theorem D allows a delta = 10% chance per deployment)",
+    "shield_static": "realised failure <= alpha in at least 180/200 deployments",
+    "static": "realised failure <= alpha in fewer than 100/200 deployments (the certificate breaks)",
+    "theorem_b": "infeasible at alpha = 0.10; at alpha = 0.15, <= alpha in at least 180/200"
+  },
+  "decision_rule": "A prediction for a guaranteed method fails if fewer than 180/200 deployments are <= alpha. All outcomes are reported whatever they are.",
+  "output": "results/7_shield_language_shift/summary_confirmatory.json"
+}

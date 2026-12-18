@@ -1,0 +1,30 @@
+{
+  "study": "Theorem D with delayed feedback (Corollary D1): the shield counts every agent episode whose outcome is not yet known as a failure",
+  "frozen": "2026-12-18, before any evaluation seed was run (seeds 0-9 only as a code check)",
+  "inherits": "protocol.json (agent, fallback, p0 = 0.061, N = 2000, chunk 10, eta = 0.25, delta = 0.10, LTT grid)",
+  "feedback": "the outcome of the episode at time t becomes known before the decision at time t + 1 + d_t",
+  "delays": {
+    "fixed_0": "d_t = 0 (no delay; must reproduce the undelayed shield exactly)",
+    "fixed_20": "d_t = 20",
+    "fixed_100": "d_t = 100",
+    "fixed_500": "d_t = 500",
+    "random_0_400": "d_t uniform on {0, ..., 400}, independent of everything"
+  },
+  "methods": {
+    "shield_online_delay": "Corollary D1 shield (known agent failures + pending agent episodes + 1 + beta(T + N - t) <= alpha N) around the long-run online rule; the rule updates theta after every 10 newly known outcomes",
+    "shield_static_delay": "Corollary D1 shield around the static LTT threshold",
+    "naive_shield_online": "shield that ignores pending episodes (known agent failures + 1 + beta(...) <= alpha N), around the same online rule: no guarantee, included to show why pending episodes must be counted",
+    "online_long_run_delay": "long-run online rule with delayed updates, no shield (no guarantee)"
+  },
+  "streams": {
+    "adversarial_fallback_ok": "the confirmatory adversarial stream (protocol_confirmatory.json), where F(p0) holds",
+    "severe": "the natural severe difficulty profile of protocol.json (cost)"
+  },
+  "alpha": 0.10,
+  "seeds": "3000-3199 (200 deployments per stream and delay), never run before",
+  "predictions_stated_in_advance": {
+    "shield_online_delay, shield_static_delay": "<= alpha in at least 180/200 deployments for every delay; cost (expert calls, fallback share) rises with the delay",
+    "naive_shield_online": "no prediction on the share; reported as it comes out"
+  },
+  "output": "results/7_shield_language_shift/summary_delay.json"
+}
