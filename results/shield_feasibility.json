@@ -1,0 +1,84 @@
+{
+  "rows": [
+    {
+      "setting": "multi-agent, K=100",
+      "p0": 0.08,
+      "n": 6,
+      "K": 100,
+      "N": 600,
+      "delta": 0.1,
+      "lower_bound_alpha": 0.0925271557545504,
+      "theorem_d_alpha": 0.1048050182189904,
+      "theorem_b_alpha": 0.1631926171358595,
+      "gap_ratio_D": 1.9800997692537001,
+      "gap_ratio_B": 6.640982100477231
+    },
+    {
+      "setting": "multi-agent, K=1000",
+      "p0": 0.08,
+      "n": 6,
+      "K": 1000,
+      "N": 6000,
+      "delta": 0.1,
+      "lower_bound_alpha": 0.08432181408883452,
+      "theorem_d_alpha": 0.08762221886812097,
+      "theorem_b_alpha": 0.10000209129110552,
+      "gap_ratio_D": 1.7636619048036106,
+      "gap_ratio_B": 4.628170226660437
+    },
+    {
+      "setting": "multi-agent, K=1200",
+      "p0": 0.08,
+      "n": 6,
+      "K": 1200,
+      "N": 7200,
+      "delta": 0.1,
+      "lower_bound_alpha": 0.08395851470897082,
+      "theorem_d_alpha": 0.08694973999825449,
+      "theorem_b_alpha": 0.0980498142492658,
+      "gap_ratio_D": 1.75564334332393,
+      "gap_ratio_B": 4.559744140488134
+    },
+    {
+      "setting": "multi-agent, K=10000",
+      "p0": 0.08,
+      "n": 6,
+      "K": 10000,
+      "N": 60000,
+      "delta": 0.1,
+      "lower_bound_alpha": 0.08140271557545505,
+      "theorem_d_alpha": 0.08238747050749429,
+      "theorem_b_alpha": 0.08588837085570895,
+      "gap_ratio_D": 1.7020346457048396,
+      "gap_ratio_B": 4.1978366525222
+    },
+    {
+      "setting": "multi-agent, K=100000",
+      "p0": 0.08,
+      "n": 6,
+      "K": 100000,
+      "N": 600000,
+      "delta": 0.1,
+      "lower_bound_alpha": 0.08044718140888346,
+      "theorem_d_alpha": 0.08075267217328032,
+      "theorem_b_alpha": 0.0819060855365746,
+      "gap_ratio_D": 1.6831472827987601,
+      "gap_ratio_B": 4.262443605009837
+    },
+    {
+      "setting": "language, n=10, K=200",
+      "p0": 0.061,
+      "n": 10,
+      "K": 200,
+      "N": 2000,
+      "delta": 0.1,
+      "lower_bound_alpha": 0.06735833668338637,
+      "theorem_d_alpha": 0.07281441533075965,
+      "theorem_b_alpha": 0.10753374378943752,
+      "gap_ratio_D": 1.858098417724468,
+      "gap_ratio_B": 7.318540383529085
+    }
+  ],
+  "language_shield_lambda": 0.1897005645232715,
+  "language_shield_alpha_check": 0.0728144153310407
+}

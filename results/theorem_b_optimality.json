@@ -8,54 +8,59 @@
     "delta": 0.1,
     "alpha_study": 0.1
   },
-  "lower_bound_alpha": 0.08409740359785971,
+  "lower_bound_alpha": 0.08395851470897082,
   "theorem_b_min_alpha": 0.0980498142492658,
   "theorem_b_argmin_alpha_star": 0.08692991523270187,
-  "gap_ratio_(alphaB-p0)/(alphaL-p0)": 4.405183384593646,
-  "simulated_P(rate>alpha_L)_always_fallback": 0.10092,
-  "simulated_P(rate>alpha_L-0.001)_always_fallback": 0.164815,
+  "gap_ratio_(alphaB-p0)/(alphaL-p0)": 4.559744140488134,
+  "exact_P(rate>alpha_L)_always_fallback": 0.1084247998727532,
   "sweep_K": [
     {
       "K": 100,
-      "alpha_lower": 0.09419382242121706,
+      "alpha_lower": 0.0925271557545504,
       "alpha_theorem_b": 0.1631926171358595,
-      "ratio_of_gaps": 5.861184863881516
+      "ratio_of_gaps": 6.640982100477231
     },
     {
       "K": 300,
-      "alpha_lower": 0.08819480719571941,
+      "alpha_lower": 0.08763925164016385,
       "alpha_theorem_b": 0.12081724367196611,
-      "ratio_of_gaps": 4.980866870582038
+      "ratio_of_gaps": 5.343094532632863
     },
     {
       "K": 1000,
-      "alpha_lower": 0.08448848075550118,
+      "alpha_lower": 0.08432181408883452,
       "alpha_theorem_b": 0.10000209129110552,
-      "ratio_of_gaps": 4.456316598125217
+      "ratio_of_gaps": 4.628170226660437
+    },
+    {
+      "K": 1200,
+      "alpha_lower": 0.08395851470897082,
+      "alpha_theorem_b": 0.0980498142492658,
+      "ratio_of_gaps": 4.559744140488134
     },
     {
       "K": 3000,
-      "alpha_lower": 0.08259142557244106,
+      "alpha_lower": 0.0825358700168855,
       "alpha_theorem_b": 0.09096051150402266,
-      "ratio_of_gaps": 4.2295297308879
+      "ratio_of_gaps": 4.322189793262398
     },
     {
       "K": 10000,
-      "alpha_lower": 0.08141938224212171,
+      "alpha_lower": 0.08140271557545505,
       "alpha_theorem_b": 0.08588837085570895,
-      "ratio_of_gaps": 4.148544825322705
+      "ratio_of_gaps": 4.1978366525222
     },
     {
       "K": 30000,
-      "alpha_lower": 0.08081948071957194,
+      "alpha_lower": 0.08081392516401639,
       "alpha_theorem_b": 0.08341491543542262,
-      "ratio_of_gaps": 4.167169957587792
+      "ratio_of_gaps": 4.19561353598087
     },
     {
       "K": 100000,
-      "alpha_lower": 0.08044884807555013,
+      "alpha_lower": 0.08044718140888346,
       "alpha_theorem_b": 0.0819060855365746,
-      "ratio_of_gaps": 4.2466162615010195
+      "ratio_of_gaps": 4.262443605009837
     }
   ]
 }

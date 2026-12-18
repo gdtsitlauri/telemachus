@@ -1,7 +1,8 @@
 # Related work: what exists and what TELEMACHUS adds
 
-Checked 2026-10-04 by targeted web search. Entries marked (abstract) were read from the abstract or a summary
-only; read the full papers before citing details.
+Checked 2026-10-04 by targeted web search; updated 2026-12-18 (conservative bandits, Guo et al., Choi et al., and
+methods that stop LLM reasoning). Entries marked (abstract) were read from the abstract or a summary only, (main
+text) without the appendices; read the full papers before citing details.
 
 ## Comparison
 
@@ -18,7 +19,13 @@ only; read the full papers before citing details.
 | ACI (Gibbs & Candes 2021); rolling risk control (Feldman et al. 2023); conformal PID (Angelopoulos et al. 2023) | sequential prediction | long-run average coverage/risk, any sequence | - | - | - | online, long-run only |
 | Conformal Decision Theory (Lekeufack et al., ICRA 2024) | robot decisions | realised average risk, any sequence, given a deterministically safe parameter region | - | nominal vs safe backup | robot examples | online; finite-T deterministic bound |
 | Confidence-Gated Robot Autonomy (Gaus, Charaja, Haeufle, May 2026) (abstract) | activity recognition for robots | none | entropy, MC dropout, ensembles | act / defer | 3 datasets, 1 task type | no |
-| **TELEMACHUS (this work)** | navigation, multi-agent help, language agent, vision-language | LTT risk <= alpha w.p. 1-delta at episode / team / answer level | learned gate vs self-confidence, with an alpha-oracle bound | observe, sample, probe, query, think, tool, vote, expert | 4 | online; Theorem B: finite-horizon, high probability with a **stochastic** fallback |
+| Conservative bandits (Wu, Shariff, Lattimore, Szepesvari, ICML 2016) | bandits | cumulative reward >= baseline's | - | - | - | budget check with fallback to a known baseline; stationary environment, no shift |
+| High probability risk control for online policy learning (Guo, Prinster, Saria, Liu, Nov 2026) (main text) | online policy learning | per-round risk w.p. 1-delta, asymptotic | - | - | - | no finite-horizon realised-risk bound |
+| Online conformal shielding (Choi, Jung, Lee, Park, Dec 2026) (main text) | safe policy adaptation | realised selective risk, finite horizon, any shift | conformal abstention | act / intervene | - | yes, but the intervention is treated as safe and excluded from the risk |
+| Conformal Thinking (Wang et al., ICML 2026) (abstract) | when to stop LLM reasoning | risk <= alpha w.p. 1-delta, static (validation set) | confidence thresholds | think longer / stop | 1 | no |
+| Thought Calibration (Wu, Zhou, Bates, Jaakkola, May 2025) (abstract) | when to stop LLM reasoning | empirical calibration of probes | probes on hidden states | think longer / stop | 1 | no |
+| E-process early stopping (Lee, Han, Kim, EMNLP Findings 2026) (abstract) | when to stop chain-of-thought | anytime-valid false-alarm rate of a signal, not answer correctness | e-processes | think longer / stop | 1 | no (for correctness) |
+| **TELEMACHUS (this work)** | navigation, multi-agent help, language agent, vision-language | LTT risk <= alpha w.p. 1-delta at episode / team / answer level | learned gate vs self-confidence, with an alpha-oracle bound | observe, sample, probe, query, think, tool, vote, expert | 4 | online; Theorems B and D: finite-horizon, high probability with a **stochastic** fallback whose failures count |
 
 ## What is new here, and what is not
 
@@ -46,6 +53,15 @@ only; read the full papers before citing details.
    risky** (p0 > 0). CDT needs a deterministically safe region. Empirically, in the multi-agent shift study, the
    realised failure was <= alpha in 19/19 held-out seeds, against 4/19 for the long-run rule and 7/19 for the
    static certificate. The navigation instance (Theorem A, human handover) held in 3/3 streams.
+   The closest work is online conformal shielding (Choi et al., Dec 2026, after Theorem B was written). It also gives
+   a finite-horizon high-probability bound under arbitrary shift, but treats the intervention as safe and measures
+   risk only on executed actions. Here the fallback itself fails with probability up to p0, and its failures count.
+4. **Theorem D: an error-budget shield** (`docs/shield_theorem.md`). It gives the same guarantee for any controller
+   and is feasible at 1.76 times the unavoidable slack, against 4.6 for Theorem B. Conservative bandits use a
+   similar budget check, but in a stationary environment with a known baseline. Static certificates for stopping
+   LLM reasoning (Conformal Thinking, Thought Calibration) are complementary: the shield can wrap them.
+   In the language study it restored a static certificate that broke under adversarial shift (200/200 vs 0/200),
+   when the fallback met its declared bound (`tables/RESULTS.md`, section 11).
 
 ## Sources
 - https://arxiv.org/pdf/2310.05921 (Conformal Decision Theory)
@@ -55,3 +71,9 @@ only; read the full papers before citing details.
 - https://arxiv.org/abs/2607.25018 (Conformal Cascade)
 - https://arxiv.org/html/2605.18796 (UCCI)
 - https://arxiv.org/abs/2605.06350 (Is Escalation Worth It?)
+- https://arxiv.org/abs/2611.13163 (High probability risk control for online policy learning)
+- https://arxiv.org/abs/2612.10763 (Online conformal shielding)
+- https://arxiv.org/abs/2602.03814 (Conformal Thinking)
+- https://arxiv.org/abs/2505.18404 (Thought Calibration)
+- https://arxiv.org/abs/2610.25212 (E-process early stopping for chain-of-thought)
+- Wu, Shariff, Lattimore, Szepesvari, "Conservative bandits", ICML 2016

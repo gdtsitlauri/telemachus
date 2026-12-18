@@ -282,18 +282,67 @@ Learning minus frozen help queries per episode (paired by seed): -1.10, fewer on
 ## 10. Lower bound for any online rule (Proposition 2, docs/online_guarantee.md)
 
 Multi-agent setting: p0 = 0.08, n = 6 episodes per chunk, eta = 0.5, s_f - s_1 = 0.45, delta = 0.10. The lower bound
-alpha_L = p0 + z_{1-delta} sqrt(p0(1-p0)/(nK)) holds for every online rule (Slud's inequality, which needs
-p0 <= 1/4 and N p0 <= k <= N). alpha_B is the smallest alpha that Theorem B certifies. Source:
-`analysis/theorem_b_optimality.py`, `results/theorem_b_optimality.json`.
+alpha_L = p0 + z_{1-delta} sqrt(p0(1-p0)/N) - 1/N, N = nK, holds for every online rule (Slud's inequality, which
+needs p0 <= 1/4 and N p0 <= k <= N). alpha_B and alpha_D are the smallest alpha that Theorems B and D certify.
+Sources: `analysis/theorem_b_optimality.py` (`results/theorem_b_optimality.json`) and `analysis/shield_feasibility.py`
+(`results/shield_feasibility.json`).
 
-| K | lower bound alpha_L | Theorem B alpha_B | (alpha_B - p0) / (alpha_L - p0) |
-|---|---|---|---|
-| 100 | 0.0942 | 0.1632 | 5.9 |
-| 1,000 | 0.0845 | 0.1000 | 4.5 |
-| 1,200 (study) | 0.0841 | 0.0980 | 4.4 |
-| 10,000 | 0.0814 | 0.0859 | 4.1 |
-| 100,000 | 0.0804 | 0.0819 | 4.2 |
+| K | lower bound alpha_L | Theorem B alpha_B | Theorem D alpha_D | (alpha_B - p0) / (alpha_L - p0) | (alpha_D - p0) / (alpha_L - p0) |
+|---|---|---|---|---|---|
+| 100 | 0.0925 | 0.1632 | 0.1048 | 6.6 | 2.0 |
+| 1,000 | 0.0843 | 0.1000 | 0.0876 | 4.6 | 1.8 |
+| 1,200 (study) | 0.0840 | 0.0980 | 0.0869 | 4.6 | 1.8 |
+| 10,000 | 0.0814 | 0.0859 | 0.0824 | 4.2 | 1.7 |
+| 100,000 | 0.0804 | 0.0819 | 0.0808 | 4.3 | 1.7 |
 
-- Simulation of the always-fallback rule in the adversarial world: it exceeds alpha_L with probability 0.101 (target
-  0.10).
+- Exact binomial tail of the always-fallback rule in the adversarial world: it exceeds alpha_L with probability
+  0.108 (> delta = 0.10).
 - The study's alpha = 0.10 is close to Theorem B's feasibility edge (0.098) at K = 1,200.
+- Correction (2026-12-18): the earlier version of this table omitted the -1/N term and gave 8.41% and a ratio of
+  4.4 at K = 1,200. No guarantee or experiment is affected.
+
+## 11. Theorem D shield on the language agent with test-time compute (protocol `results/7_shield_language_shift/protocol.json`)
+
+Agent: Qwen2.5-0.5B cascade ANSWER -> THINK -> TOOL with the learned gate. Fallback: Qwen2.5-3B VOTE, answered if the
+3 votes agree, otherwise the expert. Declared p0 = 0.061. N = 2000 questions per deployment, delta = 0.10, chunks of
+10, eta = 0.25, 200 held-out deployments (seeds 1000-1199) per setting. Feasibility: Theorem B needs alpha >= 0.1075
+(infeasible at alpha = 0.10), Theorem D alpha >= 0.0728, lower bound 0.0674. Source:
+`code/telemachus/analysis/shield_language_shift.py`, `results/7_shield_language_shift/summary.json` and
+`summary_posthoc_adversarial.json`; figure `figures/fig7_shield_language.png`.
+
+Natural difficulty shift (alpha = 0.10, severe profile): every method stays <= alpha in 200/200 deployments. The static
+certificate (mean failure 0.046) pays with expert calls: 0.236 per question without shift, 0.297 under severe shift
+(+26%). The shield around the long-run rule (mean 0.088, max 0.0925) is cheaper than static on every cost component
+(0.283 vs 0.297 expert calls, 381 vs 453 0.5B tokens, 498 vs 543 3B tokens).
+
+Adversarial shift, alpha = 0.10 (failures, deployments <= alpha):
+
+| method | frozen: <= alpha | frozen: mean (max) | expert calls | post hoc: <= alpha | post hoc: mean (max) |
+|---|---|---|---|---|---|
+| static LTT | 0/200 | 0.172 (0.200) | 0.203 | 0/200 | 0.177 (0.202) |
+| online, long-run | 0/200 | 0.106 (0.115) | 0.214 | 2/200 | 0.102 (0.104) |
+| Theorem B | infeasible | | | infeasible | |
+| shield + online | 184/200 | 0.096 (0.106) | 0.219 | 200/200 | 0.079 (0.083) |
+| shield + static | 188/200 | 0.095 (0.106) | 0.221 | 200/200 | 0.068 (0.077) |
+| always fallback | 200/200 | 0.049 (0.067) | 0.236 | 200/200 | 0.011 (0.017) |
+
+- In the frozen adversarial stream the fallback assumption F(p0) did **not** hold: 28% of the adversarial group are
+  also fallback errors, so the fallback's error probability passed p0 = 0.061 around question 1,350 and reached about
+  0.084 at the end. Theorem D therefore does not apply there; the 184/200 is reported as it came out.
+- The post-hoc variant restricts the adversarial group to questions the fallback answers correctly, so F(p0) holds.
+  It was defined after the frozen result was seen and is reported separately.
+
+Adversarial shift, alpha = 0.15 (frozen; here F(p0) held, fallback error 0.041 at the end):
+
+| method | <= alpha | mean (max) | expert calls | 0.5B tokens | 3B tokens |
+|---|---|---|---|---|---|
+| static LTT | 0/200 | 0.196 (0.223) | 0.195 | 390 | 363 |
+| online, long-run | 0/200 | 0.152 (0.155) | 0.202 | 397 | 388 |
+| Theorem B (alpha* = 0.125) | 200/200 | 0.128 (0.131) | 0.209 | 404 | 410 |
+| shield + online | 200/200 | 0.141 (0.146) | 0.206 | 353 | 403 |
+| shield + static | 200/200 | 0.136 (0.143) | 0.211 | 294 | 421 |
+| always fallback | 200/200 | 0.027 (0.037) | 0.246 | 0 | 567 |
+
+Limits: small instruct models with chain-of-thought, a tool and self-consistency, not long-CoT reasoning models; the
+static baseline is the LTT calibration principle, not the exact Conformal Thinking or Thought Calibration code; the
+adversarial shift uses gold labels (a worst-case stress test); feedback is assumed immediate.

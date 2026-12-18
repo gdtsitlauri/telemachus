@@ -63,14 +63,30 @@ All numbers are on seeds / questions / scenes never used for design or calibrati
    Decision Theory (Lekeufack et al. 2024).
    **Proposition 2 (lower bound).** No online rule can guarantee a realised failure rate below
    p0 + z_{1-delta} sqrt(p0(1-p0)/(nK)) in every world allowed by the fallback assumption (Slud's inequality; needs
-   p0 <= 1/4). In the multi-agent study this bound is 8.41%, while Theorem B certifies down to 9.80%. Measured from
-   p0 = 8%, Theorem B's gap is about 4.4 times the lower bound's gap (`tables/RESULTS.md`, section 10).
+   p0 <= 1/4). In the multi-agent study this bound is 8.40%, while Theorem B certifies down to 9.80%. Measured from
+   p0 = 8%, Theorem B's gap is about 4.6 times the lower bound's gap (`tables/RESULTS.md`, section 10).
 5. **Learning while guaranteed (Corollary C).** The guarantee places no condition on the agent's policy outside
    the fallback, so the agent may keep learning during deployment. In the multi-agent shift study, the help gate
    was retrained 11 times per deployment, only from labels it could actually see (the expert's answer when it
    asked). It kept 19/19 held-out seeds <= alpha (max 9.2%) and used 1.1 fewer help queries per episode than the
    frozen gate (fewer on 18/19 seeds, Wilcoxon p = 7.6e-6). The saving comes from falling back to full help less
    often, not from a better gate AUC. The design pilot had shown no saving.
+6. **Theorem D: an error-budget shield** (`docs/shield_theorem.md`). The agent may act only while the remaining
+   error budget can still absorb a failure now plus a high-probability bound on the fallback's failures until the
+   end. Under the same fallback assumption, realised failure <= alpha with probability >= 1 - delta for **any**
+   controller (static certificate, online rule, a learning policy), with no alpha*, step size or chunking. It is
+   feasible at 1.76 times the unavoidable slack of Proposition 2, against 4.6 for Theorem B (multi-agent: 8.69%
+   vs 9.80%; lower bound 8.40%).
+   **Test-time compute under shift** (`figures/fig7_shield_language.png`, `tables/RESULTS.md`, section 11): a 0.5B
+   model that escalates its own compute (think, tool) and falls back to a 3B self-consistency vote or an expert,
+   200 held-out deployments of 2,000 questions. At alpha = 0.10 Theorem B is infeasible; the shield is not.
+   - A natural shift to harder questions did **not** break the static LTT certificate (the learned gate escalates
+     hard questions); it raised its expert calls by 26%. The shield was cheaper than static on every cost component.
+   - An adversarial shift (toward the static system's own errors, built with gold labels) broke it: 0/200
+     deployments <= alpha. With the fallback inside its declared bound (post-hoc variant, reported separately),
+     the shield held 200/200, wrapped around either the online rule or the static certificate. In the frozen
+     adversarial stream the fallback itself exceeded its declared p0 (0.084 vs 0.061), so the theorem did not
+     apply; the shield held 184/200 (max 10.6%).
 
 ## Negative and limiting results (reported as such)
 
@@ -90,7 +106,11 @@ All numbers are on seeds / questions / scenes never used for design or calibrati
   reserve had no effect in the tight-budget study (identical results).
 - Learned or calibrated cascades and certified ask-for-help already exist (KnowNo, Trust or Escalate, Conformal
   Cascade, UCCI; see `docs/related_work.md`). The contribution is the cross-domain recipe and finding, plus
-  Theorem B, not certified cascades as such.
+  Theorems B and D, not certified cascades as such.
+- Shield study (section 11): the planned difficulty shift did not break the static certificate, so an adversarial
+  shift was added after the development check and before evaluation; its clean variant (fallback within p0) was
+  defined after the frozen result. Models are small instruct models, not long-CoT reasoning models, and the static
+  baseline is the LTT principle, not the exact Conformal Thinking or Thought Calibration code.
 - Not done, left as future work: models larger than 3B (a 7B 4-bit run would fit a free Colab T4), and a real
   robot or real-world navigation data.
 - All environments are simulated or benchmark-based; models are small (<= 3B parameters); cost is a declared
@@ -102,12 +122,15 @@ All numbers are on seeds / questions / scenes never used for design or calibrati
 TELEMACHUS/
   README.md, LICENSE (MIT), CITATION.cff
   docs/online_guarantee.md        Theorems A and B with proofs, Proposition 2 (lower bound), Corollary C
+  docs/shield_theorem.md          Theorem D (error-budget shield) with proof and remarks
   docs/when_gates_pay.md          Proposition 1: help needed at risk alpha from one ROC point
   docs/related_work.md            comparison with prior work: what is and is not new
   analysis/make_figures.py        builds figures/ and tables/ from results/ only
   analysis/repro_check.py         reruns parts of every study from code/ and compares with results/
   analysis/theorem_b_optimality.py  Proposition 2: lower bound versus Theorem B
-  figures/                        fig0 (framework diagram), fig1..fig6 (png + pdf)
+  analysis/shield_feasibility.py  lower bound versus Theorems B and D
+  analysis/make_shield_figure.py  figure 7 from results/7_shield_language_shift/
+  figures/                        fig0 (framework diagram), fig1..fig7 (png + pdf)
   tables/RESULTS.md               every number quoted above
   environment/                    exact package versions used (CPU and GPU environments)
   results/
@@ -125,6 +148,8 @@ TELEMACHUS/
                                   50 random-split robustness
     6_vision_language/{smolvlm2-256m,smolvlm2-500m}/
                                   scene tables, certified summary, AUC bootstrap, 50 random-split robustness
+    7_shield_language_shift/      frozen protocol, development check, summary (frozen) and post-hoc adversarial
+                                  summary, 200 deployments x 2,000 questions per setting (Theorem D)
     gate_operating_point.json     Proposition 1 check (VLM, language THINK stage)
     repro_check.json              result of analysis/repro_check.py
   code/
@@ -159,6 +184,12 @@ From `code/prometheus`:
 | 4 | `python scripts/run_shift_study.py --workers 3` (protocol `configs/shift_study_frozen.yaml`); guaranteed rule: `python scripts/run_hp_shift.py --workers 9` (protocol `configs/hp_shift_frozen.yaml`; set `OMP_NUM_THREADS=1`, otherwise the gate classifier oversubscribes the CPU and runs ~18x slower); learning gate: `python scripts/run_learning_shift.py --workers 10` (protocol `configs/learning_shift_frozen.yaml`) |
 
 Then, from this folder: `python analysis/gate_operating_point.py`, `python analysis/make_figures.py` and `python analysis/repro_check.py`.
+
+Theorem D (CPU, minutes, uses only the stored language tables): from `code/telemachus`,
+`python analysis/shield_language_shift.py dev`, then `eval` and `posthoc` (protocol
+`results/7_shield_language_shift/protocol.json`); from this folder, `python analysis/shield_feasibility.py`,
+`python analysis/theorem_b_optimality.py` and `python analysis/make_shield_figure.py`. Sections 10 and 11 of
+`tables/RESULTS.md` are written from these JSON outputs and are not regenerated by `make_figures.py`.
 
 The MSc thesis (in Greek) and the defence slides built from these results are not part of this public
 repository.

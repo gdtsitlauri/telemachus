@@ -1,0 +1,45 @@
+{
+  "study": "Shield (Theorem D) versus static certificate, long-run online rule and Theorem B: small model with test-time compute that escalates to a larger model, under a difficulty shift",
+  "frozen": "2026-12-18, before any evaluation seed was run",
+  "data": {
+    "agent": "Qwen2.5-0.5B cascade ANSWER -> THINK -> TOOL (results/5_language_agent/qwen2.5-0.5b)",
+    "gate": "learned gate (HistGradientBoosting per stage) trained on the 0.5B train split (400 GSM8K train questions)",
+    "fallback": "Qwen2.5-3B self-consistency (VOTE, 3 samples); answer if the 3 votes are unanimous, otherwise a human expert (always correct)",
+    "calibration": "600 questions of the GSM8K test table, split seed 2026 (same split as the thesis)",
+    "deployment_pool": "the remaining 719 test questions"
+  },
+  "p0": {
+    "value": 0.061,
+    "rule": "Clopper-Pearson upper 95% bound of the fallback error on the hardest quartile (3B THINK length) of the 3B train split: 2 wrong of 101"
+  },
+  "risk": {"alphas": [0.10, 0.15], "delta": 0.10},
+  "deployment": {
+    "N": 2000,
+    "chunk_n": 10,
+    "difficulty": "quartile of the 3B THINK output length on the pool (label-free)",
+    "shift": "questions drawn with replacement; quartile weights drift linearly from (0.25, 0.25, 0.25, 0.25) at t = 0 to the final profile at t = N",
+    "profiles": {"none": [0.25, 0.25, 0.25, 0.25], "moderate": [0.10, 0.20, 0.30, 0.40], "severe": [0.00, 0.10, 0.30, 0.60]},
+    "adversarial_profile": {
+      "added": "2026-12-18 after the dev check (seeds 0-9) and before any evaluation seed: the difficulty shift did not break the static certificate (dev: 4.6% at alpha 0.10, severe), because the learned gate escalates hard questions; both are reported",
+      "definition": "group G = pool questions that the static LTT cascade (theta certified for this alpha) answers wrongly; the share of G in the stream drifts linearly from its natural share at t = 0 to final_share at t = N; within each group questions are drawn uniformly with replacement. Uses gold labels: a worst-case stress test of the guarantee, not a natural shift",
+      "final_share": 0.30
+    },
+    "dev_seeds": "0-9 (code check only)",
+    "eval_seeds": "1000-1199 (200 deployments per profile and alpha)"
+  },
+  "control": {
+    "parameter": "gate threshold theta (larger = more escalation = safer); fallback mode (direct to the fallback, no 0.5B stages) when theta >= s_f = 1.0",
+    "theta_grid_for_LTT": "1.01, 0.99, ..., 0.0 (thesis grid), fixed-sequence exact binomial test",
+    "eta": 0.25
+  },
+  "methods": {
+    "static": "LTT-certified theta on the calibration set, never updated (the certificate used by static methods such as Conformal Thinking / Thought Calibration)",
+    "online_long_run": "theta_{k+1} = clip(theta_k + eta (c_k - alpha), 0, 1.0), targets alpha on average",
+    "theorem_b": "theta_{k+1} = max(0, theta_k + eta (c_k - alpha*)), alpha* from Theorem B with p0, n, K, eta, s_f - s_1 (only where feasible)",
+    "shield_online": "online_long_run controller plus the Theorem D shield (lambda optimal for p0, N, delta), checked per episode",
+    "shield_static": "static controller plus the Theorem D shield",
+    "always_fallback": "fallback mode in every episode (reference)"
+  },
+  "metrics": "realised failure rate per deployment; share of deployments with rate <= alpha; mean and max rate; 0.5B tokens, 3B tokens, human calls per question; share of fallback-mode episodes",
+  "cost_note": "costs are reported per component (0.5B tokens, 3B tokens, human calls), not combined, to avoid an arbitrary exchange rate"
+}

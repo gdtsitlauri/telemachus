@@ -98,23 +98,28 @@ failure count stochastically dominates X ~ Binomial(N, p0). Slud's inequality (S
 
 **Comparison with Theorem B.** The lower bound requires a gap `alpha - p0 >= z_{1-delta} sqrt(v / N)` (minus 1/N).
 Theorem B certifies a larger gap. In the multi-agent study the smallest alpha it certifies is 9.80%, against a lower
-bound of 8.41%. Measured from p0 = 8%, Theorem B's gap is about 4.4 times the lower bound's gap. The difference
-comes from the union bound over excursions (the log(K/delta) term) and the O(1/K) control terms.
+bound of 8.40%. Measured from p0 = 8%, Theorem B's gap is about 4.6 times the lower bound's gap. The difference
+comes from the union bound over excursions (the log(K/delta) term) and the O(1/K) control terms. Theorem D
+(`docs/shield_theorem.md`) removes most of this gap: 1.76 times instead of 4.6.
 
-Numerically (`analysis/theorem_b_optimality.py`, `results/theorem_b_optimality.json`), in the multi-agent setting
+Numerically (`analysis/theorem_b_optimality.py`, `results/theorem_b_optimality.json`; Theorem D column from
+`analysis/shield_feasibility.py`, `results/shield_feasibility.json`), in the multi-agent setting
 (p0 = 0.08, n = 6, eta = 0.5, s_f - s_1 = 0.45, delta = 0.10):
 
-| K | best possible alpha (lower bound) | smallest alpha Theorem B certifies | ratio of gaps to p0 |
-|---|---|---|---|
-| 100 | 0.0942 | 0.1632 | 5.9 |
-| 1,000 | 0.0845 | 0.1000 | 4.5 |
-| 1,200 (study) | 0.0841 | 0.0980 | 4.4 |
-| 10,000 | 0.0814 | 0.0859 | 4.1 |
-| 100,000 | 0.0804 | 0.0819 | 4.2 |
+| K | best possible alpha (lower bound) | smallest alpha Theorem B certifies | smallest alpha Theorem D certifies | ratio of gaps, B | ratio of gaps, D |
+|---|---|---|---|---|---|
+| 100 | 0.0925 | 0.1632 | 0.1048 | 6.6 | 2.0 |
+| 1,000 | 0.0843 | 0.1000 | 0.0876 | 4.6 | 1.8 |
+| 1,200 (study) | 0.0840 | 0.0980 | 0.0869 | 4.6 | 1.8 |
+| 10,000 | 0.0814 | 0.0859 | 0.0824 | 4.2 | 1.7 |
+| 100,000 | 0.0804 | 0.0819 | 0.0808 | 4.3 | 1.7 |
 
-- A simulation of the always-fallback rule in the adversarial world confirms the lower bound: it exceeds alpha_L
-  with probability 0.101 (target delta = 0.10).
+- The exact binomial tail of the always-fallback rule in the adversarial world confirms the lower bound: it
+  exceeds alpha_L with probability 0.108 (> delta = 0.10).
 - The study's alpha = 0.10 was close to Theorem B's feasibility edge (0.098) at K = 1,200.
+- Correction (2026-12-18): earlier versions of this table omitted the -1/N term of the bound (stated above) and
+  used a simulation; the lower bound was therefore 1/N too high (8.41% instead of 8.40% at K = 1,200, ratio 4.4
+  instead of 4.6). No guarantee or experiment is affected.
 
 ## Corollary C (learning while guaranteed)
 
